@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.scripts]
-tokenfuse = "tokenfuse.cli:main"
+tokenfuse = "tfuse.cli:main"
 
 [dependency-groups]
 dev = [
@@ -27,7 +27,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/tokenfuse"]
+packages = ["src/tokenfuse", "src/tfuse"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

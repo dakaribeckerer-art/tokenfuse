@@ -1,5 +1,12 @@
-"""TokenFuse: Local-first per-tenant LLM cost & loop circuit-breaker SDK."""
+"""Public facade package for TokenFuse (`import tokenfuse`)."""
 
 from __future__ import annotations
 
-__version__ = "0.1.0"
+import tfuse as _tfuse
+from tfuse import __version__
+
+__all__ = ["__version__"]
+
+
+def __getattr__(name: str) -> object:
+    return getattr(_tfuse, name)
