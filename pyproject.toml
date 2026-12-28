@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tokenfuse"
+version = "0.1.0"
+description = "Local-first per-tenant LLM cost & loop circuit-breaker SDK (Python + TypeScript) with zero external proxy, Intent-Router, and CLI spend auditor."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "TokenFuse Contributors" }]
+keywords = ["llm", "openai", "anthropic", "cost", "circuit-breaker", "budget", "finops", "ai-agents"]
+dependencies = [
+    "rich>=13.7.0",
+    "typer>=0.12.5",
+]
+
+[project.scripts]
+tokenfuse = "tokenfuse.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.11.0",
+    "pytest>=8.3.0",
+    "ruff>=0.6.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tokenfuse"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+warn_unreachable = true

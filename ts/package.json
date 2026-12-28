@@ -1,0 +1,23 @@
+{
+  "name": "@tokenfuse/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript in-process per-tenant LLM cost & loop circuit-breaker SDK (OpenAI & Anthropic, zero proxy)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsup src/index.ts --format esm --dts --clean"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}
