@@ -173,9 +173,42 @@ class SpendLedger:
             self._db.close()
 
 
+_CAMEL_TO_SNAKE_USAGE_KEYS: dict[str, str] = {
+    "timestampUtc": "timestamp_utc",
+    "tenantId": "tenant_id",
+    "featureTag": "feature_tag",
+    "inputTokens": "input_tokens",
+    "outputTokens": "output_tokens",
+    "costUsd": "cost_usd",
+    "promptHash": "prompt_hash",
+    "promptPreview": "prompt_preview",
+    "latencyMs": "latency_ms",
+}
+
+
+def _normalize_jsonl_record(raw: dict[str, object]) -> dict[str, object]:
+    if "tenant_id" in raw and "timestamp_utc" in raw:
+        return raw
+    normalized: dict[str, object] = {}
+    for key, value in raw.items():
+        mapped = _CAMEL_TO_SNAKE_USAGE_KEYS.get(key, key)
+        if mapped == "metadata" and isinstance(value, dict):
+            normalized[mapped] = {str(k): str(v) for k, v in value.items()}
+        else:
+            normalized[mapped] = value
+    return normalized
+
+
 def read_jsonl_events(path: Path) -> list[UsageEvent]:
+    events: list[UsageEvent] = []
     with path.open(encoding="utf-8") as mirror:
-        return [UsageEvent(**json.loads(line)) for line in mirror if line.strip()]
+        for line in mirror:
+            stripped = line.strip()
+            if not stripped:
+                continue
+            record = _normalize_jsonl_record(json.loads(stripped))
+            events.append(UsageEvent(**record))  # type: ignore[arg-type]
+    return events
 
 
 def audit_usage_events(events: list[UsageEvent], top_n: int = 3) -> dict[str, object]:
