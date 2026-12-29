@@ -9,7 +9,7 @@ description = "Local-first per-tenant LLM cost & loop circuit-breaker SDK (Pytho
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.12"
-authors = [{ name = "TokenFuse Contributors" }]
+authors = [{ name = "Parr Shannon", email = "229112253+dakaribeckerer-art@users.noreply.github.com" }]
 keywords = ["llm", "openai", "anthropic", "cost", "circuit-breaker", "budget", "finops", "ai-agents"]
 dependencies = [
     "rich>=13.7.0",
