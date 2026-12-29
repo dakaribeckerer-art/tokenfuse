@@ -11,15 +11,15 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from types import SimpleNamespace
 
+from typer.testing import CliRunner
+
 from tfuse import (
     BudgetExceededError,
     IntentRouter,
     LoopDetectedError,
-    RouteRule,
     TokenFuse,
 )
 from tfuse.cli import app
-from typer.testing import CliRunner
 
 
 class _MockOpenAIHandler(BaseHTTPRequestHandler):
@@ -94,7 +94,9 @@ def main() -> None:
                 print(f"   call #{attempt}: allowed")
             except LoopDetectedError as exc:
                 dt_ms = (time.perf_counter() - t0) * 1000
-                print(f"   call #{attempt}: BLOCKED -> {type(exc).__name__} ({dt_ms:.2f} ms): {exc}")
+                print(
+                    f"   call #{attempt}: BLOCKED -> {type(exc).__name__} ({dt_ms:.2f} ms): {exc}"
+                )
 
         print("\n2) Per-Tenant USD Budget Circuit-Breaker PoC (max_usd_per_tenant_day=$0.05):")
         for idx in range(1, 6):
